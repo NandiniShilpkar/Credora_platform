@@ -44,3 +44,16 @@ data/processed/*
 
 data/reports/*
 !data/reports/.gitkeep
+
+# P0 security cleanup - sensitive datasets
+data/raw/
+data/processed/
+data/final_evaluation/
+
+# Customer-level evaluation records
+reports/final_evaluation/final_test_audit_predictions.csv
+
+# Local audit scripts
+audit_dataset_contents.py
+audit_relationships.py
+inspect_evaluation.py
