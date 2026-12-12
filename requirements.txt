@@ -1,0 +1,28 @@
+
+# Data Analysis
+pandas
+numpy
+openpyxl
+
+# Data Visualization
+matplotlib
+seaborn
+plotly
+
+# Machine Learning
+scikit-learn
+xgboost
+lightgbm
+imbalanced-learn
+
+# Database
+sqlalchemy
+psycopg[binary]
+
+# Environment
+python-dotenv
+
+# Development
+jupyter
+ipykernel
+pytest
