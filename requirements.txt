@@ -8,6 +8,7 @@ openpyxl
 matplotlib
 seaborn
 plotly
+streamlit
 
 # Machine Learning
 scikit-learn
@@ -21,6 +22,7 @@ psycopg[binary]
 
 # Environment
 python-dotenv
+joblib
 
 # Development
 jupyter

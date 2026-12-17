@@ -1,1090 +1,148 @@
-﻿# Credora Finance
-### AI-Powered Credit Risk Analytics & Decision Intelligence Platform
+# Credora Finance — Credit Risk & Loan Approval Analytics Platform
 
-**An End-to-End Machine Learning & Financial Analytics Platform**
+Credora Finance is an end-to-end, Streamlit-based credit-risk analytics platform
+built from the supplied PRD. It includes a relational schema, analytical SQL,
+reproducible feature/model pipeline, applicant scoring, risk bands, explainability,
+calibration reports, an executive dashboard, and an AI finance copilot.
 
-Analyze credit profiles • Estimate loan default risk • Understand model decisions • Evaluate probability calibration • Explore financial insights
+> **Responsible-use notice:** This project is for research and education. It must
+> not be used as the sole basis for real loan approval, rejection, pricing, or
+> other lending decisions. Fair-lending review and independent validation are
+> required before real-world use.
 
-**Python · PostgreSQL · Streamlit · Scikit-learn · XGBoost · SQL · Explainable AI**
+## Features
 
----
+- PostgreSQL/SQLAlchemy-compatible normalised data model
+- Four-table schema with primary keys, foreign keys, indexes and checks
+- Ten curated analytical SQL questions
+- Reproducible train/test pipeline and 0-100 risk scoring
+- Low, Medium, and High risk categories
+- Executive, portfolio, applicant, explainability, calibration, and copilot views
+- Historical model metrics and audit exports
+- Interactive applicant-level default-risk estimate
+- Downloadable prediction and filtered watchlist outputs
 
-## 📌 Table of Contents
-
-1. Project Overview
-2. Business Problem
-3. Project Objectives
-4. What This Project Does
-5. Key Business Questions
-6. System Architecture
-7. Data Architecture
-8. Database Design
-9. Data Engineering
-10. Data Quality & Validation
-11. Feature Engineering
-12. Machine Learning
-13. Model Evaluation
-14. Probability Calibration
-15. Explainable AI
-16. Credit Risk Prediction
-17. AI Finance Copilot
-18. Interactive Analytics Dashboard
-19. Technology Stack
-20. Project Structure
-21. Installation & Setup
-22. Environment Configuration
-23. PostgreSQL Setup
-24. Run the Application
-25. Security & Data Privacy
-26. Limitations
-27. Future Enhancements
-28. Portfolio Value
-29. Project Highlights
-30. Disclaimer
-
----
-
-## 🎯 1. Project Overview
-
-Credora Finance is an experimental end-to-end credit risk analytics and machine learning platform designed to explore loan default prediction, customer credit analysis, model evaluation, and financial decision support.
-
-The platform brings together data engineering, relational database management, machine learning, probability calibration, explainable AI, and interactive financial analytics.
-
-The objective is to demonstrate how raw financial information can be transformed into structured analytical insights and experimental credit risk estimates.
-
-The project explores:
-
-- Customer credit profile analysis
-- Loan application analytics
-- Financial transaction analysis
-- Credit risk prediction
-- Loan default probability estimation
-- Machine learning model comparison
-- Probability calibration
-- Model explainability
-- Interactive financial analytics
-- AI-assisted financial insights
-
-**The core idea is not simply to predict loan defaults.**
-
-It is to understand:
-
-- Which applications may represent higher default risk?
-- What factors influence the estimated risk?
-- How reliable are the model's probability estimates?
-- How do different machine learning models compare?
-- How can financial data be transformed into understandable insights?
-
----
-
-## 💼 2. Business Problem
-
-Financial institutions need reliable analytical methods to assess credit risk and understand the characteristics associated with loan defaults.
-
-Traditional financial reporting may provide:
-
-- Customer information
-- Loan application records
-- Credit history
-- Outstanding debt
-- Income information
-- Transaction activity
-- Loan approval and repayment information
-
-However, descriptive reporting alone cannot fully answer analytical questions such as:
-
-- Which applications have higher estimated default risk?
-- Which financial variables influence model predictions?
-- How well does a model distinguish between default and non-default cases?
-- Are predicted probabilities calibrated?
-- How do different models perform on unseen data?
-
-Credora Finance explores these challenges through an integrated machine learning and analytics workflow.
-
----
-
-## 🎯 3. Project Objectives
-
-**1. Build a structured data foundation**
-
-Organize customer, credit history, loan application, and transaction information.
-
-**2. Implement data quality checks**
-
-Identify duplicate records, missing values, invalid values, and relationship inconsistencies.
-
-**3. Develop machine learning workflows**
-
-Prepare features, train classification models, and compare model performance.
-
-**4. Estimate credit risk**
-
-Generate experimental loan default probability estimates.
-
-**5. Improve probability reliability**
-
-Explore calibration techniques and compare calibrated versus uncalibrated predictions.
-
-**6. Explain model predictions**
-
-Use feature importance and explainability analysis to understand model behavior.
-
-**7. Build an interactive analytics platform**
-
-Present model evaluation, risk prediction, calibration, and analytical insights through Streamlit.
-
-**8. Explore AI-assisted analytics**
-
-Provide a conversational interface for supported financial analytics questions.
-
----
-
-## 🔍 4. What This Project Does
-
-The intended end-to-end workflow:
+## Project structure
 
 ```text
-Raw Financial Datasets
-         |
-         ▼
-Data Inspection
-         |
-         ▼
-Data Cleaning
-         |
-         ▼
-Data Quality Validation
-         |
-         ▼
-PostgreSQL Database
-         |
-         ▼
-Feature Engineering
-         |
-         ▼
-Model Preparation
-         |
-         ▼
-Machine Learning
-         |
-         ▼
-Model Comparison
-         |
-         ▼
-Probability Calibration
-         |
-         ▼
-Model Evaluation
-         |
-         ▼
-Explainable AI
-         |
-         ▼
-Credit Risk Prediction
-         |
-         ▼
-Interactive Analytics Dashboard
-         |
-         ▼
-AI Finance Copilot
+data/
+  raw/                    Source CSV files
+  processed/              Modelling dataset
+  scored/                 Scored customer output
+docs/
+  data_dictionary.md
+  model_card.md
+models/
+  final/                  Fitted model pipelines
+reports/
+  final_evaluation/
+  feature_importance/
+  calibration/
+sql/
+  schema.sql
+  analysis.sql
+src/
+  pipeline.py
+  risk_score.py
+  db/init_db.py
+  features/feature_engineering.py
+app.py
 ```
 
----
-
-## ❓ 5. Key Business Questions
-
-The platform is designed to explore questions across different analytical areas.
-
-### Customer & Credit Analysis
-
-- What are the characteristics of the customer population?
-- How are credit scores distributed?
-- What is the distribution of outstanding debt?
-- How do income and existing EMI relate to loan applications?
-
-### Loan Risk Analysis
-
-- What is the estimated default probability?
-- Which applications have higher predicted risk?
-- How do loan amount and loan term relate to risk?
-- Which features influence the model's prediction?
-
-### Model Performance
-
-- Which classification model performs better?
-- How does the model perform on unseen data?
-- What is the ROC-AUC?
-- How does recall compare with precision?
-- How does the classification threshold affect predictions?
-
-### Probability Calibration
-
-- Are predicted probabilities reliable?
-- Does calibration improve probability estimates?
-- How do Platt scaling and other calibration approaches compare?
-
-### Explainability
-
-- Which features contribute most to model predictions?
-- How does the model interpret different application profiles?
-- Can model behavior be explained through feature importance and SHAP analysis?
-
----
-
-## 🏗️ 6. System Architecture
-
-```text
-                  ┌──────────────────────┐
-                  │   Financial Data     │
-                  │   Sources            │
-                  └──────────┬───────────┘
-                             |
-                             ▼
-                  ┌──────────────────────┐
-                  │ Data Inspection &    │
-                  │ Cleaning             │
-                  └──────────┬───────────┘
-                             |
-                             ▼
-                  ┌──────────────────────┐
-                  │ Data Validation      │
-                  └──────────┬───────────┘
-                             |
-                             ▼
-                  ┌──────────────────────┐
-                  │ PostgreSQL           │
-                  │ Database             │
-                  └──────────┬───────────┘
-                             |
-                             ▼
-                  ┌──────────────────────┐
-                  │ Feature Engineering  │
-                  └──────────┬───────────┘
-                             |
-                             ▼
-                  ┌──────────────────────┐
-                  │ ML Model Training    │
-                  │ & Comparison         │
-                  └──────────┬───────────┘
-                             |
-                             ▼
-                  ┌──────────────────────┐
-                  │ Probability          │
-                  │ Calibration          │
-                  └──────────┬───────────┘
-                             |
-                             ▼
-                  ┌──────────────────────┐
-                  │ Model Evaluation     │
-                  └──────────┬───────────┘
-                             |
-               ┌─────────────┼──────────────┐
-               ▼             ▼              ▼
-        ┌────────────┐ ┌────────────┐ ┌────────────┐
-        │ Explainable│ │ Risk       │ │ Model      │
-        │ AI         │ │ Prediction │ │ Monitoring │
-        └─────┬──────┘ └─────┬──────┘ └─────┬──────┘
-              |              |              |
-              └──────────────┼──────────────┘
-                             |
-                             ▼
-                  ┌──────────────────────┐
-                  │ Streamlit Dashboard  │
-                  └──────────┬───────────┘
-                             |
-                             ▼
-                  ┌──────────────────────┐
-                  │ AI Finance Copilot   │
-                  └──────────────────────┘
-```
-
----
-
-## 🗄️ 7. Data Architecture
-
-The database design is based on four principal datasets.
-
-| Dataset | Purpose |
-|---|---|
-| `customers` | Customer demographic, employment, and profile information |
-| `credit_history` | Credit scores, outstanding debt, and repayment indicators |
-| `loan_applications` | Loan applications, approval information, and default labels |
-| `transactions` | Customer financial transaction history |
-
-### Dataset Relationships
-
-- A customer can have multiple loan applications.
-- A customer has an associated credit history record in the current schema.
-- A customer can have multiple financial transactions.
-- Customer identifiers connect the analytical datasets.
-
-The project is designed to maintain relational consistency through primary keys, foreign keys, and validation checks.
-
-**Data provenance:** Public demonstrations should use independently verified and appropriately licensed data, or clearly labelled synthetic data. Historical local datasets with unverified provenance are not treated as verified project data.
-
----
-
-## 🧹 8. Data Engineering
-
-The data engineering workflow includes:
-
-- CSV inspection
-- Schema validation
-- Data type inspection
-- Duplicate detection
-- Missing-value analysis
-- Invalid-value handling
-- Relationship validation
-- Data cleaning
-- Processed dataset preparation
-- Data quality reporting
-
-The objective is to establish a reproducible and traceable data preparation pipeline.
-
----
-
-## 📊 9. Data Quality & Validation
-
-Data quality is an important component of credit risk modelling.
-
-The project includes checks for:
-
-| Validation Area | Purpose |
-|---|---|
-| Missing values | Identify incomplete records |
-| Duplicate records | Detect repeated observations |
-| Data types | Verify expected column types |
-| Value ranges | Identify invalid financial values |
-| Primary keys | Validate record uniqueness |
-| Foreign keys | Validate customer relationships |
-| Target labels | Inspect default label consistency |
-| Feature completeness | Check model input availability |
-
-Validation reports are generated during the data preparation process.
-
----
-
-## 🧠 10. Feature Engineering
-
-Feature engineering transforms raw financial information into model-ready variables.
-
-### Customer Features
-
-- Age at application
-- Employment information
-- Annual income
-- Residence information
-
-### Credit History Features
-
-- Credit score
-- Number of open accounts
-- Credit utilization ratio
-- Recent credit inquiries
-- Late payment indicators
-- Previous defaults
-- Outstanding debt
-- Total credit limit
-
-### Loan Application Features
-
-- Requested loan amount
-- Loan term
-- Interest rate
-- Applicant monthly income
-- Existing EMI
-- Debt-to-income ratio
-- Loan type
-- Loan purpose
-- Collateral information
-
-### Financial Features
-
-- Transaction amount
-- Transaction category
-- Transaction channel
-- Transaction type
-- Account balance
-
-The feature engineering pipeline must use only information available at the intended prediction point to avoid data leakage.
-
----
-
-## 🤖 11. Machine Learning
-
-Credora explores multiple classification algorithms for experimental loan default risk estimation.
-
-### Models
-
-| Model | Purpose |
-|---|---|
-| Logistic Regression | Baseline classification and probability estimation |
-| Decision Tree | Rule-based classification |
-| Random Forest | Ensemble-based classification |
-| XGBoost | Gradient-boosted classification |
-
-### Model Development Workflow
-
-```text
-Prepared Dataset
-       |
-       ▼
-Train / Validation / Test Split
-       |
-       ▼
-Feature Preprocessing
-       |
-       ▼
-Model Training
-       |
-       ▼
-Hyperparameter Selection
-       |
-       ▼
-Candidate Comparison
-       |
-       ▼
-Final Model Selection
-       |
-       ▼
-Probability Calibration
-       |
-       ▼
-Independent Test Evaluation
-```
-
-Model selection should be based on validation results, while the final test dataset should remain isolated until final evaluation.
-
----
-
-## 📈 12. Model Evaluation
-
-The project explores multiple evaluation metrics.
-
-| Metric | What It Measures |
-|---|---|
-| Accuracy | Overall proportion of correct predictions |
-| Precision | Proportion of predicted defaults that are actual defaults |
-| Recall | Proportion of actual defaults identified |
-| F1-score | Balance between precision and recall |
-| ROC-AUC | Ability to rank positive cases above negative cases |
-| Confusion Matrix | Distribution of classification outcomes |
-| Average Precision | Precision-recall performance across thresholds |
-
-### Evaluation Principles
-
-- Keep training, validation, and test data separate.
-- Avoid data leakage.
-- Evaluate on unseen observations.
-- Consider class imbalance.
-- Select thresholds using validation data.
-- Report final test results only after the evaluation process is verified.
-
-No unverified historical model metric is presented as a current result.
-
----
-
-## 🎯 13. Probability Calibration
-
-A classification model can rank customers effectively without producing reliable probability estimates.
-
-Probability calibration explores whether predicted probabilities correspond to observed outcome frequencies.
-
-Credora includes workflows for:
-
-- Calibration analysis
-- Platt scaling
-- Calibration comparison
-- Calibration bin reporting
-- Brier score analysis, where implemented
-- Probability reliability assessment
-
-The objective is to understand whether a predicted probability is meaningful, not merely whether the model predicts the correct class.
-
----
-
-## 🔬 14. Explainable AI
-
-Model explainability helps users understand the factors associated with model predictions.
-
-The project includes workflows for:
-
-- Feature importance
-- Logistic Regression interpretation
-- Random Forest feature importance
-- SHAP-based analysis, where supported by the current pipeline
-
-### Explainability Questions
-
-- Which features have the highest influence?
-- How does income relate to the model output?
-- What role do existing financial obligations play?
-- How does credit utilization affect model predictions?
-
-Feature importance and SHAP explanations describe model behavior; they do not establish causation.
-
----
-
-## 💳 15. Credit Risk Prediction
-
-The Streamlit prediction interface is designed to accept loan application information and generate an experimental risk estimate.
-
-### Input Features
-
-- Age at application
-- Applicant monthly income
-- Existing EMI
-- Requested loan amount
-- Loan term
-- Loan type
-- Loan purpose
-
-### Prediction Workflow
-
-```text
-User Inputs
-     |
-     ▼
-Input Validation
-     |
-     ▼
-Feature Transformation
-     |
-     ▼
-Trained ML Pipeline
-     |
-     ▼
-Probability Estimation
-     |
-     ▼
-Risk Categorization
-     |
-     ▼
-Prediction Explanation
-```
-
-The current interface uses descriptive risk categories based on model probability thresholds.
-
-These categories are exploratory indicators only and are not lending decisions.
-
----
-
-## 🧑‍💻 16. AI Finance Copilot
-
-Credora includes an AI Finance Copilot component designed to support natural-language interaction with financial analytics.
-
-The goal is to make analytical information easier to explore.
-
-Example questions:
-
-- Explain the model performance.
-- What does ROC-AUC mean?
-- Explain probability calibration.
-- What factors influence credit risk?
-- Explain the difference between precision and recall.
-
-The Copilot is intended to complement the analytical dashboard, not replace the underlying calculations.
-
-Numerical claims should be grounded in verified analytical outputs rather than generated by an LLM without evidence.
-
----
-
-## 📊 17. Interactive Analytics Dashboard
-
-The Streamlit application organizes the project into analytical modules.
-
-### Model Performance
-
-- Model evaluation metrics
-- Candidate comparison
-- Classification performance
-
-### Explainability
-
-- Feature importance
-- Model interpretation
-- SHAP visualizations, where available
-
-### Calibration
-
-- Probability calibration
-- Calibration comparison
-- Calibration reports
-
-### Loan Risk Prediction
-
-- Loan application inputs
-- Estimated default probability
-- Descriptive risk category
-
-### AI Finance Copilot
-
-- Natural-language analytical questions
-- Financial and machine learning explanations
-
----
-
-## 🛠️ 18. Technology Stack
-
-| Category | Technology |
-|---|---|
-| Programming | Python |
-| Data Processing | Pandas, NumPy |
-| Data Visualization | Plotly, Matplotlib, Seaborn |
-| Machine Learning | Scikit-learn |
-| Gradient Boosting | XGBoost, LightGBM |
-| Explainable AI | SHAP |
-| Database | PostgreSQL |
-| Database Connectivity | SQLAlchemy, Psycopg |
-| Dashboard | Streamlit |
-| Model Serialization | Joblib |
-| Version Control | Git, GitHub |
-| Development Environment | VS Code, GitHub Codespaces |
-
----
-
-## 📁 19. Project Structure
-
-```text
-Credora_platform/
-│
-├── app.py
-├── README.md
-├── requirements.txt
-├── requirements-lock.txt
-├── .env.example
-├── .gitignore
-│
-├── sql/
-│   └── schema.sql
-│
-├── src/
-│   ├── analysis/
-│   │   ├── bivariate_eda.py
-│   │   ├── connect_database.py
-│   │   ├── data_quality.py
-│   │   └── visual_eda.py
-│   │
-│   ├── copilot/
-│   │   └── engine.py
-│   │
-│   ├── db/
-│   │   └── init_db.py
-│   │
-│   ├── features/
-│   │   └── feature_engineering.py
-│   │
-│   └── models/
-│       ├── calibrate_model.py
-│       ├── calibration_analysis.py
-│       ├── evaluate_final_model.py
-│       ├── feature_importance.py
-│       ├── final_evaluation_split.py
-│       ├── prepare_data.py
-│       ├── select_validation_threshold.py
-│       ├── train_final_candidates.py
-│       ├── train_models.py
-│       └── tune_threshold.py
-│
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── final_evaluation/
-│
-├── models/
-│   └── final/
-│
-└── reports/
-    ├── calibration/
-    ├── feature_importance/
-    └── final_evaluation/
-```
-
-*Note: Data, model, and report directories represent local pipeline artifacts. They may not be present in a fresh repository checkout.*
-
----
-
-## ⚙️ 20. Installation & Setup
-
-### Prerequisites
-
-- Python 3.10 or later
-- PostgreSQL
-- Git
-- pip
-- Windows, Linux, or macOS
-
-### Step 1: Clone the Repository
+## Setup
 
 ```bash
-git clone https://github.com/NandiniShilpkar/Credora_platform.git
-cd Credora_platform
-```
-
-Repository access depends on its current GitHub visibility and permissions.
-
-### Step 2: Create a Virtual Environment
-
-**Windows PowerShell**
-
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-```
-
-**Linux / macOS**
-
-```bash
-python -m venv venv
-source venv/bin/activate
-```
-
-### Step 3: Install Dependencies
-
-```bash
-python -m pip install --upgrade pip
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
+cp .env.example .env
 ```
 
-Verify dependencies:
-
-```bash
-pip check
-```
-
-### Step 4: Configure Environment Variables
-
-Create a local `.env` file using `.env.example` as a reference.
-
-Add the required database connection settings and application configuration.
-
-Never commit `.env` or publish credentials.
-
----
-
-## 🗄️ 21. PostgreSQL Setup
-
-Credora uses PostgreSQL as its relational database.
-
-### Create Database
-
-Open pgAdmin or PostgreSQL's SQL Shell and execute:
-
-```sql
-CREATE DATABASE credora_finance;
-```
-
-### Create Tables
-
-Connect to `credora_finance` and execute the SQL statements in:
+Add a PostgreSQL URL to `.env` only if you want database loading:
 
 ```text
-sql/schema.sql
+DATABASE_URL=postgresql+psycopg://user:password@host/database
 ```
 
-### Database Tables
+## Run the complete local pipeline
 
-- `customers`
-- `credit_history`
-- `loan_applications`
-- `transactions`
+Place the four provided source CSVs in `data/raw/`:
 
-The schema defines the relationships and constraints used by the analytical workflow.
+- `customers.csv`
+- `credit_history.csv`
+- `loan_applications.csv`
+- `transactions.csv`
 
----
+Then run:
 
-## ▶️ 22. Run the Application
+```bash
+python src/pipeline.py
+```
 
-After installing the dependencies and configuring the required local resources:
+If the CSV files are absent, the pipeline intentionally generates deterministic
+**synthetic demonstration data** with the expected entity counts. This fallback
+is documented in `data/raw/README_SYNTHETIC.txt` and must not be treated as real
+customer data.
 
-```powershell
+## Load PostgreSQL
+
+After creating `.env`, run:
+
+```bash
+python src/db/init_db.py
+```
+
+The loader creates the schema and imports the four CSV files.
+
+## Run the dashboard
+
+```bash
 streamlit run app.py
 ```
 
-The application will normally be available at:
-
-```text
-http://localhost:8501
-```
-
----
-
-## 📸 23. Screenshots
-
-Screenshots can be added to a project assets directory to demonstrate the application.
-
-Suggested screenshots:
-
-```text
-assets/
-└── screenshots/
-    ├── 01-dashboard-overview.png
-    ├── 02-model-performance.png
-    ├── 03-model-comparison.png
-    ├── 04-calibration-analysis.png
-    ├── 05-feature-importance.png
-    ├── 06-loan-risk-prediction.png
-    └── 07-ai-finance-copilot.png
-```
-
-Only add screenshots captured from the verified application. Avoid including personal or confidential financial information.
-
----
-
-## 🔒 24. Security & Data Privacy
-
-Financial data requires careful handling.
-
-The project follows a security-conscious development approach:
-
-- Exclude `.env` and credentials from Git.
-- Keep raw and processed datasets out of the public repository.
-- Do not publish customer-level evaluation records.
-- Do not commit trained model binaries or private reports.
-- Verify data provenance and usage permissions.
-- Use clearly labelled synthetic or appropriately licensed demonstration data.
-- Review Git history before publishing.
-- Avoid exposing personal, financial, or account information.
-
-### Protected Local Artifacts
-
-The following should remain local unless explicitly reviewed and approved for publication:
-
-```text
-.env
-data/
-models/
-reports/
-*.joblib
-*.pkl
-```
-
----
-
-## ⚠️ 25. Limitations
-
-### Dataset Provenance
-
-Historical local data may have incomplete or unverified provenance. It must not be treated as verified public or synthetic data.
-
-### Model Performance
-
-Model performance must be established through a fresh, reproducible evaluation process.
-
-### Probability Calibration
-
-Calibrated probabilities do not guarantee correct predictions for individual applicants.
-
-### Explainability
-
-Feature importance and SHAP values explain model behavior, not causal relationships.
-
-### Bias & Fairness
-
-The platform does not establish regulatory compliance, fairness, or suitability for real-world lending.
-
-### AI Copilot
-
-AI-generated explanations may be incomplete or inaccurate. Numerical information should always be verified against analytical outputs.
-
-### Production Readiness
-
-The project is an experimental portfolio platform and is not certified or validated for production credit decisions.
-
----
-
-## 🚀 26. Future Enhancements
-
-### Data Engineering
-
-- Reproducible synthetic data generation
-- Automated data validation
-- Database pipeline automation
-- Data lineage documentation
-
-### Machine Learning
-
-- Additional model benchmarking
-- Hyperparameter optimization
-- Advanced calibration methods
-- Cross-validation
-- Model drift monitoring
-- Automated retraining
-
-### Explainable AI
-
-- Advanced SHAP visualizations
-- Individual prediction explanations
-- Model comparison reports
-- Feature stability analysis
-
-### Financial Analytics
-
-- Credit portfolio analysis
-- Default trend analysis
-- Loan segmentation
-- Customer-level financial analytics
-- Risk concentration analysis
-
-### AI Capabilities
-
-- Improved analytical question routing
-- Grounded AI explanations
-- Retrieval-Augmented Generation
-- Structured tool calling
-
-### Deployment
-
-- Docker containerization
-- CI/CD integration
-- Automated testing
-- Cloud deployment
-- Model registry
-- Role-based access control
-
----
-
-## 💼 27. Portfolio Value
-
-This project demonstrates practical skills relevant to several data and AI roles.
-
-### Data Scientist
-
-- Exploratory data analysis
-- Feature engineering
-- Classification modelling
-- Model validation
-- Probability calibration
-- Explainable AI
-
-### Machine Learning Engineer
-
-- Reproducible ML pipelines
-- Model training and serialization
-- Prediction workflows
-- Evaluation and monitoring
-
-### Data Analyst
-
-- SQL and PostgreSQL
-- Data quality analysis
-- Financial metrics
-- Interactive dashboards
-- Analytical reporting
-
-### AI/ML Engineer
-
-- AI application development
-- Natural-language analytics
-- Analytical function integration
-- Model-assisted decision support
-
----
-
-## 🧠 28. What Makes Credora Finance Different?
-
-Credora is designed to connect the complete analytical workflow:
-
-```text
-FINANCIAL DATA
-      |
-      ▼
-DATA QUALITY
-      |
-      ▼
-FEATURE ENGINEERING
-      |
-      ▼
-MACHINE LEARNING
-      |
-      ▼
-CREDIT RISK ESTIMATION
-      |
-      ▼
-PROBABILITY CALIBRATION
-      |
-      ▼
-MODEL EXPLAINABILITY
-      |
-      ▼
-FINANCIAL INSIGHTS
-      |
-      ▼
-AI-ASSISTED ANALYTICS
-```
-
-**Core philosophy:**
-
-Understand → Prepare → Predict → Evaluate → Explain → Analyze
-
----
-
-## 🏁 29. Project Summary
-
-Credora Finance demonstrates how data engineering, PostgreSQL, machine learning, and AI-assisted analytics can be integrated into a financial analytics application.
-
-The platform is designed to:
-
-- Organize financial datasets
-- Validate data quality
-- Build analytical features
-- Train classification models
-- Compare model performance
-- Estimate default probabilities
-- Explore probability calibration
-- Explain model predictions
-- Visualize financial insights
-- Support natural-language analytics
-
-The focus is on building a transparent, reproducible, and security-conscious machine learning project.
-
----
-
-## 📌 30. Project Status
-
-**Development status: Security-conscious rebuild and pipeline verification**
-
-| Component | Current status |
-|---|---|
-| Streamlit application code | Available locally |
-| PostgreSQL schema | Available |
-| Data preparation pipeline | Under review |
-| Feature engineering | Under review |
-| Model training pipeline | Under review |
-| Model evaluation | Requires fresh verification |
-| Probability calibration | Requires fresh verification |
-| Explainability | Requires artifact verification |
-| AI Finance Copilot | Code available; implementation under review |
-| Public deployment | Not currently available |
-
----
-
-## ⚠️ Disclaimer
-
-Credora Finance is an independent educational and portfolio project.
-
-It is not a financial institution, credit bureau, or regulated lending platform.
-
-Predictions and risk categories are experimental estimates and must not be used for actual lending, loan approval, rejection, pricing, or other consequential financial decisions.
-
----
-
-## 👩‍💻 Author
-
-**Nandini Shilpkar**
-
-B.Tech — Computer Science & Engineering
-
-Areas of interest:
-
-- Data Science
-- Machine Learning
-- Artificial Intelligence
-- Financial Analytics
-- Applied AI
-
----
-
-⭐ If you find this project interesting, consider starring the repository.
-
-**Built with Python · PostgreSQL · Scikit-learn · Streamlit · Machine Learning**
+Open the local URL shown by Streamlit.
+
+## Deploy to Streamlit Community Cloud
+
+1. Push this repository to GitHub.
+2. Open <https://share.streamlit.io/>.
+3. Select **New app**.
+4. Choose this repository and the `main` branch.
+5. Set **Main file path** to `app.py`.
+6. Deploy.
+
+The Cloud deployment uses the committed deterministic synthetic demo data. No
+database secret or API key is required for the dashboard. Optional OpenAI
+Copilot access can be enabled with `OPENAI_API_KEY` in Streamlit Secrets.
+
+If a real database is later connected, use Streamlit Secrets instead of
+committing `.env` or credentials.
+
+## Reproducibility
+
+The pipeline uses a fixed seed of 42 and separates customer records across
+training and test partitions. It writes the processed dataset, fitted pipelines,
+metrics, audit predictions, and scored customer file.
+
+## Required dashboard components
+
+1. Loan approval rate
+2. Observed default rate
+3. Risk distribution
+4. Credit score analysis
+5. Geographic loan distribution
+6. Monthly applications
+7. Approval vs rejection trends
+8. Filterable high-risk customer list
+
+## Model and scoring
+
+- Target: `loan_default`, for disbursed applications with observed outcomes
+- Base threshold: 0.45
+- Risk score: `round(default_probability * 100)`
+- Low: 0-33
+- Medium: 34-66
+- High: 67-100
+
+The project does not assign a final lending decision. The underwriter remains
+responsible for reviewing evidence and making decisions.

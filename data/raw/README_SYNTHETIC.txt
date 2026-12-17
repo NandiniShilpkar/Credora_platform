@@ -1,0 +1,1 @@
+This directory contains deterministic synthetic demo data generated for Credora Finance when no supplied source CSVs are available. It is not real customer or lending data.

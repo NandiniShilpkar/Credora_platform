@@ -35,20 +35,24 @@ Thumbs.db
 *.tmp
 *.bak
 
-# Data files - keep raw datasets out of Git
+# Synthetic demo deployment data
+# Real customer exports must never be committed. The repository's four CSV files
+# are deterministic synthetic demo data and are required for Streamlit Cloud.
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/README_SYNTHETIC.txt
+!data/raw/customers.csv
+!data/raw/credit_history.csv
+!data/raw/loan_applications.csv
+!data/raw/transactions.csv
 
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/credora_model_dataset.csv
 
-data/reports/*
-!data/reports/.gitkeep
-
-# P0 security cleanup - sensitive datasets
-data/raw/
-data/processed/
-data/final_evaluation/
+data/scored/*
+!data/scored/.gitkeep
+!data/scored/scored_customers.csv
 
 # Customer-level evaluation records
 reports/final_evaluation/final_test_audit_predictions.csv

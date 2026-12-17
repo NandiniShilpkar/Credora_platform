@@ -1,7 +1,5 @@
-﻿import streamlit.components.v1 as components
-from pathlib import Path
+﻿from pathlib import Path
 import joblib
-import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -23,7 +21,7 @@ CALIBRATOR_FILE = (
 DATA_FILE = ROOT / "data/processed/credora_model_dataset.csv"
 METRICS_FILE = ROOT / "reports/final_evaluation/final_test_metrics.csv"
 COMPARISON_FILE = ROOT / "reports/final_evaluation/final_candidate_comparison.csv"
-AUDIT_FILE = ROOT / "reports/final_evaluation/final_test_audit_predictions.csv"
+AUDIT_FILE = ROOT / "reports/final_evaluation/final_test_audit_predictions_public.csv"
 THRESHOLD_FILE = ROOT / "reports/final_evaluation/validation_threshold_comparison.csv"
 
 LOGISTIC_SHAP = ROOT / "reports/feature_importance/logistic_regression_shap_importance.csv"
@@ -350,11 +348,17 @@ h1, h2, h3 {
 }
 
 
-/* Alert text */
+/* ALERT TEXT VISIBILITY - FINAL FIX */
 [data-testid="stAlert"] p,
 [data-testid="stAlert"] span,
-[data-testid="stAlert"] div {
-    color: #1E293B !important;
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] strong {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-size: 14px !important;
+    line-height: 1.7 !important;
 }
 
 
@@ -1570,12 +1574,8 @@ elif page == "Applicant Risk Analysis":
 
         risk_data["risk_band"] = pd.cut(
             risk_data["default_probability"],
-            bins=[-0.001, 0.30, 0.60, 1.001],
-            labels=[
-                "Lower score",
-                "Intermediate score",
-                "Higher score"
-            ]
+            bins=[-0.001, 0.33, 0.66, 1.001],
+            labels=["Low", "Medium", "High"]
         )
 
         a, b, c = st.columns(3)
@@ -1613,14 +1613,14 @@ elif page == "Applicant Risk Analysis":
         selected_band = st.multiselect(
             "Select score bands",
             [
-                "Lower score",
-                "Intermediate score",
-                "Higher score"
+                "Low",
+                "Medium",
+                "High"
             ],
             default=[
-                "Lower score",
-                "Intermediate score",
-                "Higher score"
+                "Low",
+                "Medium",
+                "High"
             ]
         )
 
@@ -2207,19 +2207,21 @@ elif page == "Loan Risk Prediction":
             # DESCRIPTIVE RISK BANDS
             # --------------------------------------------------
 
-            if probability < 0.20:
+            risk_score = int(round(probability * 100))
 
-                risk_label = "Lower Estimated Risk"
+            if risk_score <= 33:
+
+                risk_label = "Low"
                 risk_color = "🟢"
 
-            elif probability < 0.40:
+            elif risk_score <= 66:
 
-                risk_label = "Moderate Estimated Risk"
+                risk_label = "Medium"
                 risk_color = "🟡"
 
             else:
 
-                risk_label = "Higher Estimated Risk"
+                risk_label = "High"
                 risk_color = "🔴"
 
             # --------------------------------------------------
